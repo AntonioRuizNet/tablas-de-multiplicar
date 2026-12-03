@@ -106,7 +106,7 @@ export function ArithmeticQuiz({ type, onLevelChange, initialLevel }) {
         });
         const data = await response.json();
         if (response.ok && data.pointsAwarded) setEarnedPoints((current) => current + Number(data.pointsAwarded));
-      } catch (_) {}
+      } catch { /* El ejercicio continúa aunque no se guarde el progreso. */ }
     }
 
     if (!correct) {

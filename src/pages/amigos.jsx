@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from "react";
+import PropTypes from "prop-types";
 import Link from "next/link";
 import { AppLayout } from "../components/layout/AppLayout";
 import { UserAvatar } from "../components/avatar/UserAvatar";
 import styles from "../styles/friends.module.css";
 
 function Player({ player, action, label }) { return <li className={styles.player}><UserAvatar icon={player.avatar_icon} color={player.avatar_color} size={38}/><div><strong>{player.name}</strong><span>{player.points} puntos</span></div>{action ? <button onClick={action}>{label}</button> : null}</li>; }
+Player.propTypes = { player: PropTypes.shape({ avatar_icon: PropTypes.any, avatar_color: PropTypes.any, name: PropTypes.any, points: PropTypes.any }).isRequired, action: PropTypes.func, label: PropTypes.string };
 export default function Amigos() {
   const [data,setData]=useState({search:[],pendingReceived:[],pendingSent:[],friends:[]}); const [query,setQuery]=useState(""); const [message,setMessage]=useState(""); const [hasSearched,setHasSearched]=useState(false);
   const load=async(q="")=>{const r=await fetch(`/api/friends${q?`?q=${encodeURIComponent(q)}`:""}`);const d=await r.json();if(r.ok)setData(d);else setMessage(d.error||"No se ha podido cargar.");};

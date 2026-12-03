@@ -48,7 +48,7 @@ export function AppSidebar({ onNavigate }) {
         const [friendsData, messagesData] = await Promise.all([friendsResponse.json(), messagesResponse.json()]);
         if (!cancelled && friendsResponse.ok) setPendingFriends(Number(friendsData.pendingReceived || 0));
         if (!cancelled && messagesResponse.ok) setUnreadMessages(Number(messagesData.unread || 0));
-      } catch (_) {}
+      } catch { /* La siguiente actualización volverá a intentarlo. */ }
     };
     loadPending();
     const interval = window.setInterval(loadPending, 30000);

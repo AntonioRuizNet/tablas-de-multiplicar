@@ -6,8 +6,6 @@ import { updateResume } from "../../redux/reducers/userConfigSlice";
 import { TableSelector } from "./TableSelector";
 import { useActivityReward } from "./useActivityReward";
 
-const ALL_TABLES = Array.from({ length: 12 }, (_, i) => i + 1);
-
 function randomOperation(tables) {
   const table = tables[Math.floor(Math.random() * tables.length)];
   const multiplier = Math.floor(Math.random() * 12) + 1;

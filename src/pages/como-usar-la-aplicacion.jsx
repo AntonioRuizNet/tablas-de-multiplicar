@@ -1,4 +1,5 @@
 import React from "react";
+import PropTypes from "prop-types";
 import Link from "next/link";
 import { ResourceLayout } from "../components/resources/ResourceLayout";
 import styles from "./como-usar-la-aplicacion.module.css";
@@ -20,6 +21,7 @@ const INDEX = [
 function Section({ id, title, children }) {
   return <section id={id} className={styles.section}><h2>{title}</h2>{children}<a className={styles.back} href="#indice">↑ Volver al índice</a></section>;
 }
+Section.propTypes = { id: PropTypes.string, title: PropTypes.string, children: PropTypes.node };
 
 export default function ComoUsarLaAplicacion() {
   return <ResourceLayout

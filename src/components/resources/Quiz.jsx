@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import PropTypes from "prop-types";
 import { useDispatch } from "react-redux";
 import styles from "./Resource.module.css";
 import { MenuKeyboard } from "../keyboard";
@@ -234,3 +235,4 @@ export function Quiz({ diploma = false }) {
     </div>
   );
 }
+Quiz.propTypes = { diploma: PropTypes.bool };

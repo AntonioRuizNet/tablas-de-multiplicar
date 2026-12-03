@@ -9,4 +9,5 @@ export default [
   {languageOptions: { globals: globals.browser }},
   pluginJs.configs.recommended,
   pluginReact.configs.flat.recommended,
+  { files: ["src/lib/**/*.js", "src/pages/api/**/*.js"], languageOptions: { globals: globals.node } },
 ];
