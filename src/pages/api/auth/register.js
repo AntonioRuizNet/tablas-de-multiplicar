@@ -3,6 +3,7 @@ import { db } from "../../../lib/db";
 import { createSession, normalizeEmail, publicUser, setSessionCookie } from "../../../lib/auth";
 import { ensureProgress, loadProgress } from "../../../lib/progress";
 import { usernameExists, validateUsername } from "../../../lib/usernames";
+import { validateEmail } from "../../../lib/email";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ ok: false, error: "Método no permitido." });
@@ -12,7 +13,8 @@ export default async function handler(req, res) {
   const password = String(req.body?.password || "");
 
   if (!username.ok) return res.status(400).json({ ok: false, error: username.error });
-  if (email && !/^\S+@\S+\.\S+$/.test(email)) return res.status(400).json({ ok: false, error: "Email no válido." });
+  const emailError = validateEmail(email);
+  if (emailError) return res.status(400).json({ ok: false, error: emailError });
   if (password.length < 8) return res.status(400).json({ ok: false, error: "La contraseña debe tener al menos 8 caracteres." });
 
   const client = await db.connect();

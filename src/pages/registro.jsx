@@ -32,11 +32,11 @@ export default function Registro() {
     <Head><meta name="robots" content="noindex,follow" /></Head>
     <div className={styles.page}><section className={styles.card}>
       <h1 className={styles.title}>Crear cuenta</h1>
-      <p className={styles.subtitle}>Solo necesitas un nick y una contraseña. El email es opcional y sirve para recuperar tu cuenta.</p>
+      <p className={styles.subtitle}>Necesitas un nombre de usuario, un email y una contraseña. El email sirve para recuperar tu cuenta.</p>
       <form className={styles.form} onSubmit={submit}>
         {error && <p className={styles.error}>{error}</p>}
         <label className={styles.label}>Nombre de usuario<input className={styles.input} name="name" autoComplete="nickname" minLength={2} maxLength={30} required value={form.name} onChange={change} /></label>
-        <label className={styles.label}>Email <small>(opcional)</small><input className={styles.input} name="email" type="email" autoComplete="email" value={form.email} onChange={change} /></label>
+        <label className={styles.label}>Email<input className={styles.input} name="email" type="email" autoComplete="email" required value={form.email} onChange={change} /></label>
         <label className={styles.label}>Contraseña<input className={styles.input} name="password" type="password" minLength="8" autoComplete="new-password" required value={form.password} onChange={change} /></label>
         <label className={styles.label}>Repite la contraseña<input className={styles.input} name="confirm" type="password" minLength="8" autoComplete="new-password" required value={form.confirm} onChange={change} /></label>
         <button className={styles.button} disabled={busy}>{busy ? "Creando…" : "Crear cuenta"}</button>
