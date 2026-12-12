@@ -26,7 +26,8 @@
     "test": "next test",
     "export": "next build && next export",
     "sitemap": "node scripts/generate-sitemap.mjs",
-    "db:migrate": "node scripts/migrate.js"
+    "db:migrate": "node scripts/migrate.js",
+    "db:deploy": "npm run db:migrate"
   },
   "eslintConfig": {
     "extends": [
