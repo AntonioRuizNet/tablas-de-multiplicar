@@ -5,7 +5,7 @@ export async function sendPasswordResetEmail({ to, recoveryUrl }) {
   const from = process.env.EMAIL_FROM || DEFAULT_FROM;
 
   if (!apiKey) {
-    console.error("Recovery email not sent: RESEND_API_KEY is not configured.");
+    console.error("[password-recovery] Email not sent: RESEND_API_KEY is not configured.");
     return { ok: false, error: "missing_api_key" };
   }
 
@@ -27,17 +27,17 @@ export async function sendPasswordResetEmail({ to, recoveryUrl }) {
     const payload = await response.json().catch(() => null);
 
     if (!response.ok) {
-      console.error("Resend recovery email failed:", {
+      console.error("[password-recovery] Resend rejected the email:", {
         status: response.status,
         error: payload,
       });
       return { ok: false, status: response.status, error: payload };
     }
 
-    console.info("Recovery email accepted by Resend:", payload?.id || "no-id");
+    console.info("[password-recovery] Email accepted by Resend (delivery is not yet confirmed):", { messageId: payload?.id || null });
     return { ok: true, id: payload?.id || null };
   } catch (error) {
-    console.error("Resend recovery email request failed:", error);
+    console.error("[password-recovery] Resend request failed:", { name: error?.name, message: error?.message, cause: error?.cause?.message });
     return { ok: false, error: "request_failed" };
   }
 }
